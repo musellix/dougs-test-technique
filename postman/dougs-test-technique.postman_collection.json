@@ -1,0 +1,86 @@
+{
+	"info": {
+		"_postman_id": "5ec766cf-ecb3-4525-bd64-278746f1d6a1",
+		"name": "Dougs - Test technique",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "453641"
+	},
+	"item": [
+		{
+			"name": "Validation des mouvements OK",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"movements\": [\r\n    { \"id\": 1, \"date\": \"2026-01-01\", \"label\": \"Paiement client\", \"amount\": 100 },\r\n    { \"id\": 2, \"date\": \"2026-01-02\", \"label\": \"Achat matériel\", \"amount\": -50 }\r\n  ],\r\n  \"balances\": [\r\n    { \"date\": \"2026-01-02\", \"balance\": 50 }\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/movements/validation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"movements",
+						"validation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validation des mouvements KO",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"movements\": [\r\n    { \"id\": 1, \"date\": \"2026-01-01\", \"label\": \"Paiement client\", \"amount\": 100 },\r\n    { \"id\": 2, \"date\": \"2026-01-02\", \"label\": \"Achat matériel\", \"amount\": -50 }\r\n  ],\r\n  \"balances\": [\r\n    { \"date\": \"2026-01-02\", \"balance\": 50 }\r\n  ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/movements/validation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"movements",
+						"validation"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
